@@ -48,11 +48,11 @@ npm run dev
 
 Resumen para el ejercicio en instancia. Detalle completo: [`docs/14-checklist-aws.md`](./docs/14-checklist-aws.md).
 
-**Repo dedicado:** [`github.com/san-tech12/control-inventario`](https://github.com/san-tech12/control-inventario)
+**Repo dedicado:** [`github.com/san-tech12/control_inventario`](https://github.com/san-tech12/control_inventario)
 
 ```bash
-git clone git@github.com:san-tech12/control-inventario.git
-cd control-inventario
+git clone git@github.com:san-tech12/control_inventario.git
+cd control_inventario
 
 chmod +x scripts/ec2-setup.sh
 ./scripts/ec2-setup.sh <IP_PUBLICA_EC2>

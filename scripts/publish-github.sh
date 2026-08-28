@@ -21,14 +21,14 @@ fi
 if git remote get-url origin >/dev/null 2>&1; then
   echo "Remote origin ya existe: $(git remote get-url origin)"
 else
-  git remote add origin git@github.com:san-tech12/control-inventario.git
+  git remote add origin git@github.com:san-tech12/control_inventario.git
 fi
 
-if "$GH" repo view san-tech12/control-inventario >/dev/null 2>&1; then
+if "$GH" repo view san-tech12/control_inventario >/dev/null 2>&1; then
   echo "Repo ya existe en GitHub, haciendo push…"
   git push -u origin main
 else
-  "$GH" repo create control-inventario \
+  "$GH" repo create control_inventario \
     --public \
     --description "Control de inventario — demo React + Fastify + PostgreSQL" \
     --source=. \
@@ -37,4 +37,4 @@ else
 fi
 
 echo ""
-echo "Listo: https://github.com/san-tech12/control-inventario"
+echo "Listo: https://github.com/san-tech12/control_inventario"

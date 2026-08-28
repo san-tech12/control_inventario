@@ -30,9 +30,9 @@ Guía corta para levantar la app en una instancia EC2 (ejercicio / demo).
 
 Este proyecto tiene **su propio repositorio** (no mezclado con otros del semillero):
 
-- **Repo:** `git@github.com:san-tech12/control-inventario.git`
+- **Repo:** `git@github.com:san-tech12/control_inventario.git`
 - **Rama:** `main`
-- **Carpeta tras clonar:** `control-inventario/` (raíz del proyecto)
+- **Carpeta tras clonar:** `control_inventario/` (raíz del proyecto)
 
 ---
 
@@ -60,8 +60,8 @@ Este proyecto tiene **su propio repositorio** (no mezclado con otros del semille
 Sustituye `<IP_PUBLICA>` por la IP elástica de la EC2 (o usa el script del paso 1).
 
 ```bash
-git clone git@github.com:san-tech12/control-inventario.git
-cd control-inventario
+git clone git@github.com:san-tech12/control_inventario.git
+cd control_inventario
 
 # 1) Generar .env con la IP pública (evita dejar localhost por error)
 chmod +x scripts/ec2-setup.sh
@@ -80,7 +80,7 @@ npm run seed
 npm run dev             # deja abierta
 
 # 4) Front (terminal 2, raíz del proyecto)
-cd ..                   # control-inventario/
+cd ..                   # control_inventario/
 npm install
 
 # Opción A — demo en vivo:
@@ -99,8 +99,8 @@ Abrir en el navegador: `http://<IP_PUBLICA>:5173`
 Si el ejercicio no pide base de datos:
 
 ```bash
-git clone git@github.com:san-tech12/control-inventario.git
-cd control-inventario
+git clone git@github.com:san-tech12/control_inventario.git
+cd control_inventario
 npm install
 
 echo 'VITE_USE_API=false' > .env
