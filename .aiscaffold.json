@@ -1,0 +1,231 @@
+{
+  "kitVersion": "1.1.0",
+  "manifestVersion": 1,
+  "createdAt": "2026-08-28T21:25:18.160Z",
+  "updatedAt": "2026-08-28T21:25:18.160Z",
+  "selection": {
+    "stack": null,
+    "modules": [
+      "openspec"
+    ],
+    "tools": [
+      "cursor"
+    ]
+  },
+  "tokens": {
+    "PROJECT_DESCRIPTION": "Borrador funcional React/Vite + Fastify + PostgreSQL para demo de control de inventario.",
+    "PROJECT_STACK": "Web SPA (React/Vite) + Fastify API + PostgreSQL (Docker Compose)",
+    "PROJECT_LANGUAGES": "TypeScript (front + backend)",
+    "PROJECT_VERSION": "0.1.0",
+    "MAINTAINERS": "",
+    "BASE_BRANCH": "main",
+    "TODAY": "2026-08-28",
+    "MEMORY_ROOT": ".context",
+    "ADR_MODE": "folder",
+    "HUB": "architecture",
+    "PACKAGE_MANAGER": "npm",
+    "NODE_VERSION": "",
+    "PROJECT_NAME": "Control de Inventario",
+    "PROJECT_SLUG": "control-inventario"
+  },
+  "files": {
+    "ARCHITECTURE.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "b44d0a45487d479943109928cf293763ba6c73edf8b66b482c2aa0eea655a8bf",
+      "installedSha": "d5423fa33e44d0ac025d271411ed1cb1138a7b72a88826eb1e3eb92e05f36864"
+    },
+    "AGENTS.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "59d635e6a2d09b105c771d606d0c65b949d0d1a38e2f033f630866978290be23",
+      "installedSha": "4cb4c1047cdae874e82ea021d1f5a887ec5b95a5772b963cd0a3f6bdf9c8059a"
+    },
+    "CLAUDE.md": {
+      "kind": "wired",
+      "layer": "core",
+      "kitSha": "3c8b38a1676b1dceb671494345c890c36bc4aeef0b8032b6a92988a78311aa9e",
+      "installedSha": "c5dbd0d80fad136852b128303007e51a3fc89af47532d575120faf500a710d3d"
+    },
+    "CHANGELOG.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "b89cd741d5f9eb372ab4be767eaadf1e7680dc34e4d79c8efdd5493a8a9d69b6",
+      "installedSha": "b89cd741d5f9eb372ab4be767eaadf1e7680dc34e4d79c8efdd5493a8a9d69b6"
+    },
+    "SCAFFOLD-README-SECTION.md": {
+      "kind": "snippet",
+      "layer": "core",
+      "kitSha": "474defb9615d98c19ac3b767a944b7e02a53b1c8945a40b30c33354796b68cd8",
+      "installedSha": "25df527780f661f04a67413541ea13930783cdddc07975eb0466cb71d3235046"
+    },
+    ".cursor/rules/control-inventario-architecture.mdc": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "64869bf48185d6935a3fd7e28f6c050a9c6689c83678d701984d823c7bf14c11",
+      "installedSha": "b68a3d1c3ab56105f9770cc462b900e6e7f5a47eecf13653eee0a75e36ec0c18"
+    },
+    ".cursor/rules/context-maintenance.mdc": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "a947f6dad461abdfd0b80f40785ea7477ac11913b9dbd649f4d980fc02a734d4",
+      "installedSha": "a947f6dad461abdfd0b80f40785ea7477ac11913b9dbd649f4d980fc02a734d4"
+    },
+    ".cursor/rules/git-workflow.mdc": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "73ffdb9cca734c4540f828ddb389564d2ad502f7e4930b588b0771b1b20017ae",
+      "installedSha": "73ffdb9cca734c4540f828ddb389564d2ad502f7e4930b588b0771b1b20017ae"
+    },
+    ".cursor/rules/verify-then-converge.mdc": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "505e0f67e9ff35d98b3f9b7212b270c03b106aafc5a1ab39a71b23105fc0b3e7",
+      "installedSha": "505e0f67e9ff35d98b3f9b7212b270c03b106aafc5a1ab39a71b23105fc0b3e7"
+    },
+    ".cursor/rules/code-review.mdc": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "a841dca220031263fb8d20230358bf87467a8ad3b49698ae1616083212f7e59d",
+      "installedSha": "a841dca220031263fb8d20230358bf87467a8ad3b49698ae1616083212f7e59d"
+    },
+    ".cursor/rules/core-workflow.mdc": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "7c3fde9cb94eda39e80e867a6853276e637a1bc298d10942a16b6aba08728e2c",
+      "installedSha": "7c3fde9cb94eda39e80e867a6853276e637a1bc298d10942a16b6aba08728e2c"
+    },
+    ".context/constraints.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "4b1c48463e8ded426b7571dcc1cd0b7a855d912b3b8c8487e4dcc89ec28699ce",
+      "installedSha": "4b1c48463e8ded426b7571dcc1cd0b7a855d912b3b8c8487e4dcc89ec28699ce"
+    },
+    ".context/history.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "ffbb049412745dbc88968c22e0ba3830c3a4f3840463ed8074af71233c4e3bd5",
+      "installedSha": "ffbb049412745dbc88968c22e0ba3830c3a4f3840463ed8074af71233c4e3bd5"
+    },
+    ".context/last_reviewed.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "1904a52e95d5307812ded6b768575bb0cc19de9bdf9bdedf7eede6a61c1afbd2",
+      "installedSha": "1904a52e95d5307812ded6b768575bb0cc19de9bdf9bdedf7eede6a61c1afbd2"
+    },
+    ".context/vision/project-vision.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "10bd243c9c6d6584ff4d6cf8d60d914a0feb3f3da9360b7c22729074929419f5",
+      "installedSha": "10bd243c9c6d6584ff4d6cf8d60d914a0feb3f3da9360b7c22729074929419f5"
+    },
+    ".context/decisions/README.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "418e95c6c51fae1e1f06fdcce23798f7aca240b13879b8545d50e13e96a10ef5",
+      "installedSha": "418e95c6c51fae1e1f06fdcce23798f7aca240b13879b8545d50e13e96a10ef5"
+    },
+    ".context/decisions/0000-template.md": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "dd3ff20ba8048c8d00e576afb922cb13a9a711f631fae6da3fb1888c384554df",
+      "installedSha": "dd3ff20ba8048c8d00e576afb922cb13a9a711f631fae6da3fb1888c384554df"
+    },
+    ".context/patterns/README.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "9d600c59e09f231bc222310e174f1633f079f77ee185a3fd2cbc5ea3228b2413",
+      "installedSha": "9d600c59e09f231bc222310e174f1633f079f77ee185a3fd2cbc5ea3228b2413"
+    },
+    ".context/patterns/verify-then-converge-core.md": {
+      "kind": "boilerplate",
+      "layer": "core",
+      "kitSha": "8c223c41454cfd36a05fd57d78a35ecaee097954b2bf255a8ae1840d469080ab",
+      "installedSha": "8c223c41454cfd36a05fd57d78a35ecaee097954b2bf255a8ae1840d469080ab"
+    },
+    ".context/patterns/verify-then-converge-playbook.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "da78cabe6302bc03b5aa5d46fc8113c31041e5046a5285efd81afcf56531a54e",
+      "installedSha": "da78cabe6302bc03b5aa5d46fc8113c31041e5046a5285efd81afcf56531a54e"
+    },
+    ".context/agents/README.md": {
+      "kind": "instance",
+      "layer": "core",
+      "kitSha": "c8bc8096e78a507024d83994cb2eb844aec712a24dab597dadf1221cc8340b01",
+      "installedSha": "cedb1d6c1a903e2a91849ba1685ed10b1fd7aae73a6acdbc487cd18d2acd1877"
+    },
+    "openspec/project.md": {
+      "kind": "instance",
+      "layer": "module:openspec",
+      "kitSha": "f29659461c83204e61648216fa58b4935b12196e6bad6da583b5746e4b005ccf",
+      "installedSha": "f29659461c83204e61648216fa58b4935b12196e6bad6da583b5746e4b005ccf"
+    },
+    ".context/agents/openspec-workflow.md": {
+      "kind": "boilerplate",
+      "layer": "module:openspec",
+      "kitSha": "70057476277b07dc50e0a6e0f820e23472a83efc1c7277707804a6d4f7f8027c",
+      "installedSha": "70057476277b07dc50e0a6e0f820e23472a83efc1c7277707804a6d4f7f8027c"
+    },
+    ".cursor/commands/opsx-apply.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "3158fdc409ecc00cc2e16e0a683546984b87db793e63f6ac22936c773537c8f2",
+      "installedSha": "3158fdc409ecc00cc2e16e0a683546984b87db793e63f6ac22936c773537c8f2"
+    },
+    ".cursor/commands/opsx-archive.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "70bc862eacf381b65f40091c2de6dbe2bf03df6da2669bb94ff41fa8c9583fc5",
+      "installedSha": "70bc862eacf381b65f40091c2de6dbe2bf03df6da2669bb94ff41fa8c9583fc5"
+    },
+    ".cursor/commands/opsx-explore.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "1dd713e92f49cdaf9354689484f95430e98eb69c4bb51c9d80eafecebf9f75a0",
+      "installedSha": "1dd713e92f49cdaf9354689484f95430e98eb69c4bb51c9d80eafecebf9f75a0"
+    },
+    ".cursor/commands/opsx-propose.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "a2c2b0636f42cf37d786eba817c77893bb4d6c62753b98ee1f4a32ff2d3f3b16",
+      "installedSha": "a2c2b0636f42cf37d786eba817c77893bb4d6c62753b98ee1f4a32ff2d3f3b16"
+    },
+    ".cursor/commands/opsx-sync.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "e41f5b2ff4002cfd9c572e2ad2446d0ff2c3d284c6ebc7e911d479c29f9c9dca",
+      "installedSha": "e41f5b2ff4002cfd9c572e2ad2446d0ff2c3d284c6ebc7e911d479c29f9c9dca"
+    },
+    ".cursor/skills/openspec-apply-change/SKILL.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "da3d97f3ea482cca969981a2079ce7f906ccb4a892728f07bf72f354035d951a",
+      "installedSha": "da3d97f3ea482cca969981a2079ce7f906ccb4a892728f07bf72f354035d951a"
+    },
+    ".cursor/skills/openspec-archive-change/SKILL.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "0526054ec891a8a0c0cd0e19a285f285aa111112f2480a3ab365f9bba18a2b9c",
+      "installedSha": "0526054ec891a8a0c0cd0e19a285f285aa111112f2480a3ab365f9bba18a2b9c"
+    },
+    ".cursor/skills/openspec-explore/SKILL.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "fb359559d93095c81a57760c7739ffbd6d618a03d1810503515f8ae2b5054cd0",
+      "installedSha": "fb359559d93095c81a57760c7739ffbd6d618a03d1810503515f8ae2b5054cd0"
+    },
+    ".cursor/skills/openspec-propose/SKILL.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "ead4a7b7077ff08607b883ce045b31de3d78189432846c58ae80675eeac5033b",
+      "installedSha": "ead4a7b7077ff08607b883ce045b31de3d78189432846c58ae80675eeac5033b"
+    },
+    ".cursor/skills/openspec-sync-specs/SKILL.md": {
+      "kind": "boilerplate",
+      "layer": null,
+      "kitSha": "9c74dad096467f982806ccf33e213f459890e0b79af1f69f6e9f1e790bb2fccf",
+      "installedSha": "9c74dad096467f982806ccf33e213f459890e0b79af1f69f6e9f1e790bb2fccf"
+    }
+  }
+}

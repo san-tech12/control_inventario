@@ -1,0 +1,84 @@
+---
+description: Always-on architecture context for Control de Inventario — the tight reminder set and a map to the canonical docs. A map, not a second copy of every feature.
+globs:
+alwaysApply: true
+---
+
+# Control de Inventario Architecture Context
+
+## Entry Point
+
+**Start here**: read [ARCHITECTURE.md](../../ARCHITECTURE.md) for the complete system overview, file map, and documentation navigation. This rule is the always-on, tight reminder set — a **map, not a second copy** of every feature.
+
+## Quick Facts
+
+- **What**: Inventory control demo — React/Vite SPA + Fastify API + PostgreSQL (tacos warehouse).
+- **Platform**: Web SPA + Node API + Docker Postgres
+- **Languages**: TypeScript (front + backend)
+- **Data**: Mock `DataStore`/`seed.ts` OR `VITE_USE_API=true` → `src/api/*` → Fastify → Postgres
+- **Nav**: Role routes in `src/app/router.tsx` (admin, almacén, comprador, producción, picker, MC, vendedor)
+- **UI**: Spanish copy inline; **no i18n layer**
+- **Secrets**: `.env` / `backend/.env` only; never commit
+
+## Project Structure
+
+```text
+src/           → React pages, components, DataStore, api client
+backend/       → Fastify routes + services + seed
+docs/          → MER/DDL, demo script, AWS checklist
+docker-compose → Postgres 16
+```
+
+Full map: [ARCHITECTURE.md](../../ARCHITECTURE.md).
+
+## Key Patterns
+
+- **Dual data mode** → [ADR 0001](../../.context/decisions/0001-dual-data-mode.md)
+- **Button hierarchy** (`btn-primary`, `btn-nav`, …) → `src/styles/global.css`
+- **ListFilter + chips** on admin list pages → `src/components/ListFilter.tsx`
+- **Anaquel** (not “placa”) for stock locations → `src/data/tarimas.ts`
+
+## Critical Rules
+
+1. **Start from [ARCHITECTURE.md](../../ARCHITECTURE.md).** It is the canonical map; this rule and [AGENTS.md](../../AGENTS.md) must agree with it.
+2. **Domain mutations via DataStore / backend services** — not raw fetch in pages. → [ADR 0001](../../.context/decisions/0001-dual-data-mode.md)
+3. **UI copy is Spanish inline** — no i18n framework; do not add localization keys unless requested.
+4. **Report errors deliberately** — never swallow silently; pass real error objects to your reporter.
+5. **Secrets via env/config files**, never hardcoded; never commit `.env*` (only `*.example`).
+6. **Don't silently update docs.** After substantial work, emit a `## Context-Update Assessment` — see [context-maintenance.mdc](context-maintenance.mdc).
+
+## Documentation
+
+This table is part of the triple-hub topology and is kept in sync by `ai-workflow-scaffold`.
+Do not hand-edit between the markers.
+
+<!-- aiscaffold:rules-table:start -->
+| Guidance | Rule | Always-on |
+|---|---|---|
+| Always-on architecture context | [`control-inventario-architecture.mdc`](control-inventario-architecture.mdc) | yes |
+| Context maintenance / doc orchestration | [`context-maintenance.mdc`](context-maintenance.mdc) | yes |
+| Core workflow | [`core-workflow.mdc`](core-workflow.mdc) | yes |
+| Git workflow | [`git-workflow.mdc`](git-workflow.mdc) | yes |
+| Verify-then-converge (AI-review loop) | [`verify-then-converge.mdc`](verify-then-converge.mdc) | yes |
+| Code review (repo overlay) | [`code-review.mdc`](code-review.mdc) | on-request |
+<!-- aiscaffold:rules-table:end -->
+
+| Engineering memory | Path |
+|---|---|
+| When / how to update docs | [context-maintenance.mdc](context-maintenance.mdc) |
+| System overview | [ARCHITECTURE.md](../../ARCHITECTURE.md) |
+| Agent guide (portable) | [AGENTS.md](../../AGENTS.md) |
+| Project vision | [.context/vision/project-vision.md](../../.context/vision/project-vision.md) |
+| Patterns | [.context/patterns/](../../.context/patterns/) |
+| Decisions / ADRs | [.context/decisions/](../../.context/decisions/) |
+| Constraints | [.context/constraints.md](../../.context/constraints.md) |
+| History | [.context/history.md](../../.context/history.md) |
+
+## When Working On...
+
+| Task | Read first |
+| --- | --- |
+| New screen / UX | [ARCHITECTURE.md](../../ARCHITECTURE.md) § When working on… |
+| API feature | [backend/README.md](../../backend/README.md) |
+| Demo / AWS | [docs/14-checklist-aws.md](../../docs/14-checklist-aws.md) |
+| OpenSpec change | [openspec-workflow.md](../../.context/agents/openspec-workflow.md) |

@@ -19,6 +19,21 @@ Todo lo formal se queda en la carpeta [`docs/`](./docs/):
 
 Índice: [`docs/README.md`](./docs/README.md)
 
+## Documentation (AI-first)
+
+This repo is **AI-first**: the docs are written so Cursor, Claude Code, and Codex can
+navigate the codebase and contribute with minimal back-and-forth.
+
+- **[`ARCHITECTURE.md`](ARCHITECTURE.md)** — the canonical system map. Start here.
+- **[`AGENTS.md`](AGENTS.md)** — hard constraints for any contributor (human or agent).
+- **[`.context/`](.context/)** — engineering memory: vision, constraints, decisions (ADRs), patterns, history.
+- **`.cursor/rules/*.mdc`** — always-on + scoped guidance (Cursor native; mirrored for Claude Code via [`CLAUDE.md`](CLAUDE.md)).
+- **`openspec/`** — spec-driven change workflow (propose → apply → archive). See [`.context/agents/openspec-workflow.md`](.context/agents/openspec-workflow.md).
+
+When you finish substantial work, emit a `## Context-Update Assessment` (see
+[`.cursor/rules/context-maintenance.mdc`](.cursor/rules/context-maintenance.mdc)); the assessment — approved once —
+determines which docs get updated. Never update the canonical hubs silently.
+
 ## Dónde se guardan los datos (resumen)
 
 - **Modo mock (default):** inventario / órdenes / compras en memoria (`DataStore` + `seed.ts`). Se reinician al recargar.

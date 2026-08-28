@@ -1,0 +1,109 @@
+---
+description: Code review workflow for Control de Inventario — the repo overlay of the verify-then-converge loop. Apply when the user pastes AI reviewer comments (CodeRabbit, Copilot, etc.) and asks you to assess and/or apply them, or when a loop pass returns findings.
+globs:
+alwaysApply: false
+---
+
+# Code Review Mode — "Verify, then Apply"
+
+## When this rule applies
+
+This is the **repo overlay** of the always-on loop in [verify-then-converge.mdc](verify-then-converge.mdc) (depth: [the core doctrine](../../.context/patterns/verify-then-converge-core.md) + [this repo's playbook](../../.context/patterns/verify-then-converge-playbook.md)) — the loop owns scoping, consent, validation, commit-per-pass, and convergence; this overlay owns the per-finding triage format and the repo gotcha list below.
+
+The user pastes one or more AI reviewer comments and asks you to assess and/or apply them, or a loop pass returns findings. Follow this process exactly. The standing instruction for these batches:
+
+> Verify each finding against the current code. Fix only still-valid issues, skip the rest with a brief reason, keep changes minimal, and validate.
+
+---
+
+## Step 1: Verify before touching anything
+
+**Always read the relevant file(s) before deciding.** Never apply a finding from the reviewer's description alone — comments can be stale, describe already-fixed code, or mischaracterize behavior.
+
+```
+Rule: Read the file → confirm the finding is still valid → only then apply.
+```
+
+If the finding is already resolved (prior session or earlier in this one), say so and skip it.
+
+---
+
+## Step 2: Assess each finding
+
+Give a verdict before writing code:
+
+| Verdict | Meaning |
+|---|---|
+| **Apply** | Real issue, clear fix, benefit justifies the change |
+| **Modify** | Directionally right but needs adjustment for this codebase |
+| **Skip** | A real finding deliberately carried: benefit negligible, out of this change's scope (with the evidence), or already addressed |
+| **Refute** | The reviewer's claim is demonstrably false — refuted with an executed check or the repo's own authority. Distinct from Skip: this is reviewer-calibration data |
+| **Escalate** | Narrow: the technically-correct fix contradicts a canonical spec, an ADR, or an explicit product decision — escalate the *verified* decision (confirmed findings, real scope, costed options) for the human to choose |
+
+Explain each verdict in 1–2 sentences. The user makes the final call.
+
+---
+
+## Step 3: Prioritization
+
+### Apply without hesitation
+- Correctness bugs (race conditions, unguarded access, off-by-one).
+- Fire-and-forget promise without a `.catch()` (or an unawaited async submit handler that clears input optimistically).
+- Dead code / commented-out code / no-op expressions.
+- Hardcoded user-facing strings that should be localized (add the key to **every** locale).
+- Hardcoded secrets, tokens, or absolute machine paths.
+- Bypassing `DataStore` for domain mutations (dual-mode drift).
+- Treating unlocated production lots as vendible stock.
+- Adding i18n keys when the project uses Spanish inline copy.
+
+### Apply with judgment
+- Performance claims — verify first; apply when measurable or demonstrable.
+- Refactors for discoverability (extracting a hook/util used in ≥2 places).
+- Server-driven feature flags replacing brittle literals — apply when contained; otherwise log as a candidate cleanup.
+- Accessibility additions that give real information (labels, roles, touch-target size).
+
+### Skip
+- "Consider/think about" suggestions with no concrete correctness benefit.
+- Cosmetic restructuring of working code.
+- Changes that alter a working design without identifying a real defect.
+- Suggestions to bump the version — **never** here; releasing is a separate ritual.
+
+---
+
+## Step 4: Batch application
+
+1. Read all relevant files first (batch the reads).
+2. Apply shared/foundational changes first (a hook/util others depend on), then call sites.
+3. Keep edits minimal and scoped to the finding.
+4. Run your linter on every modified file at the end and fix anything you introduced.
+
+---
+
+## Output format
+
+```text
+**Finding: [short description]**
+**Verdict: Apply / Modify / Skip / Refute / Escalate**
+[1–2 sentence reason]
+[Then apply, or explain why not]
+```
+
+For a batch: list all verdicts as a table first, then proceed with the "Apply" set (immediately if the user said "apply all" / "implement them").
+
+---
+
+## Common gotchas in this codebase
+
+- **Dual data mode:** every mutation path needs mock + API consideration → [ADR 0001](../../.context/decisions/0001-dual-data-mode.md), [constraints.md](../../.context/constraints.md).
+- **Stock location:** lote de producción must be ubicado; insumos need recepción con anaquel — do not shortcut `estado_ubicacion`.
+- **Terminology:** UI/docs use **anaquel**, not "placa" ([`src/data/tarimas.ts`](../../src/data/tarimas.ts)).
+- **No i18n:** reviewers suggesting locale keys — skip unless team explicitly requests i18n.
+- **EC2 demo:** Postgres must be up (`docker compose up -d`); use `dev:host` / `preview:host`, not bare `dev`, for LAN access.
+
+## Related
+
+- [verify-then-converge.mdc](verify-then-converge.mdc) — the always-on loop this overlay plugs into.
+- [verify-then-converge-core.md](../../.context/patterns/verify-then-converge-core.md) — the org doctrine (kit-managed); [verify-then-converge-playbook.md](../../.context/patterns/verify-then-converge-playbook.md) — this repo's heuristics, taxonomy, and incidents.
+- [control-inventario-architecture.mdc](control-inventario-architecture.mdc) — Critical Rules the above enforce.
+- [constraints.md](../../.context/constraints.md) — the incidents behind these gotchas.
+- [git-workflow.mdc](git-workflow.mdc) — commit/PR conventions after applying.

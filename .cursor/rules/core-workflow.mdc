@@ -1,0 +1,52 @@
+---
+description: Core workflow for Control de Inventario — toolchain, how to run/build/lint, and safety rules. Always on.
+globs:
+alwaysApply: true
+---
+
+# Core Workflow (Control de Inventario)
+
+## Toolchain
+
+- **Package manager:** npm (root + `backend/` — run `npm install` in each).
+- **Runtime:** Node.js 20+ recommended.
+- **Non-negotiable:** never commit `.env` or secrets; use `*.example` templates only.
+
+## Run / develop
+
+| Task | Command |
+|---|---|
+| Install (front) | `npm install` |
+| Install (API) | `cd backend && npm install` |
+| Postgres | `docker compose up -d` |
+| Seed API users/data | `cd backend && npm run seed` |
+| Run front (local) | `npm run dev` |
+| Run front (EC2 / LAN) | `npm run dev:host` |
+| Run API | `cd backend && npm run dev` |
+| Build front | `npm run build` |
+| Preview build (LAN) | `npm run preview:host` |
+| EC2 env setup | `./scripts/ec2-setup.sh <PUBLIC_IP>` |
+
+API mode: set `VITE_USE_API=true` and `VITE_API_URL` in `.env` (see `.env.example`).
+
+## Verification
+
+**No automated unit/integration test suite** in CI. Before review:
+
+```bash
+npm run build                    # front: tsc + vite build
+cd backend && npx tsc --noEmit   # API typecheck
+npm run test:flujo               # optional: headless OV flow script (mock)
+node /tmp/ai-workflow-scaffold-master/bin/ai-workflow-scaffold.js validate  # docs hub
+```
+
+Manual: smoke the role flow in [`docs/11-presentacion-demo.md`](../../docs/11-presentacion-demo.md).
+
+## Safety
+
+- **Never add or commit secrets** — `.env*`, keystores, tokens. Only `*.example` templates are tracked.
+- **Keep changes scoped**; avoid drive-by refactors unless required for the task.
+
+## Reference
+
+See [AGENTS.md](../../AGENTS.md) and [.context/agents/README.md](../../.context/agents/README.md) for the full command map and conventions.
