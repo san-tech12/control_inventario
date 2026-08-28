@@ -1,0 +1,227 @@
+.bodega-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin-bottom: 1.25rem;
+}
+
+.bodega-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.bodega-modal-body {
+  gap: 0.85rem;
+}
+
+.bodega-modal-resumen {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.bodega-modal-resumen strong {
+  color: var(--text);
+}
+
+.bodega-caducado-aviso p {
+  margin: 0 0 0.65rem;
+}
+
+.bodega-caducado-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.bodega-aviso-msg {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+tr.bodega-row-caducado td {
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+}
+
+.bodega-card-head {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.bodega-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.bodega-card-head strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.bodega-meta,
+.bodega-hint {
+  display: block;
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.bodega-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+}
+
+.bodega-temp strong {
+  font-size: 1.05rem;
+}
+
+.bodega-ocupacion-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.bodega-bar {
+  margin-top: 0.4rem;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bodega-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.bodega-bar-fill.tone-ok,
+.tone-ok {
+  color: var(--success);
+  background: var(--success);
+}
+
+.bodega-ocupacion-meta .tone-ok {
+  background: transparent;
+}
+
+.bodega-bar-fill.tone-warn,
+.bodega-ocupacion-meta .tone-warn {
+  color: #ef6c00;
+  background: var(--warning);
+}
+
+.bodega-ocupacion-meta .tone-warn {
+  background: transparent;
+}
+
+.bodega-bar-fill.tone-critical,
+.bodega-ocupacion-meta .tone-critical {
+  color: var(--danger);
+  background: var(--danger);
+}
+
+.bodega-ocupacion-meta .tone-critical {
+  background: transparent;
+}
+
+.bodega-stock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.bodega-stock-link {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  text-decoration: none;
+  transition: 0.15s ease;
+}
+
+.bodega-stock-link:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+}
+
+.bodega-stock-link strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.bodega-go {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.bodega-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bodega-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bodega-section-head {
+  margin: 0;
+}
+
+.bodega-section-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.bodega-section-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.bodega-fefo {
+  margin-top: 0;
+}
+
+.bodega-fefo-ubicacion {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+}
+
+.bodega-fefo .badge {
+  margin-top: 0.25rem;
+}

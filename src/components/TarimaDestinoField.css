@@ -1,0 +1,98 @@
+.tarima-destino {
+  display: grid;
+  gap: 0.65rem;
+  grid-column: 1 / -1;
+}
+
+.tarima-sugerencia {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.tarima-sugerencia strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.tarima-sugerencia p {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tarima-sugerencia-ok {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--success);
+  text-transform: uppercase;
+}
+
+.tarima-destino-hint.ok {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.tarima-destino-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  background: var(--bg);
+}
+
+.tarima-destino-head {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.tarima-destino-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.tarima-destino-head strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.tarima-destino-head span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tarima-destino-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tarima-destino-meta strong {
+  color: var(--text);
+}
+
+.tarima-destino-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tarima-destino-hint.warn {
+  color: #ef6c00;
+  font-weight: 600;
+}

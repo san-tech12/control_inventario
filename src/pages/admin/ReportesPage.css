@@ -1,0 +1,228 @@
+.reportes-page {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.report-insight {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-bright, #2196f3);
+  border-radius: var(--radius, 12px);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+
+.report-kpi-strip {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.report-kpi {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 12px);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.report-kpi span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.report-kpi strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.report-kpi em {
+  display: block;
+  margin-top: 0.15rem;
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--text-dim, var(--text-muted));
+}
+
+.report-kpi .pos,
+.report-mini-kpis .pos {
+  color: var(--success);
+}
+
+.report-kpi .neg,
+.report-mini-kpis .neg {
+  color: var(--danger);
+}
+
+.report-exec-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(14rem, 0.85fr);
+  align-items: start;
+}
+
+.chart-card h2,
+.mejoras-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.chart-lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.chart-empty {
+  margin: 0;
+  color: var(--text-dim, var(--text-muted));
+  font-size: 0.85rem;
+}
+
+.report-mini-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+}
+
+.report-mini-kpis span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.report-mini-kpis strong {
+  font-size: 0.95rem;
+}
+
+.mejoras-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mejoras-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mejoras-scroll {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  overscroll-behavior: contain;
+}
+
+.mejora {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.mejora strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+}
+
+.mejora p {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mejora-prio {
+  display: inline-flex;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prioridad-alta {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: var(--danger-soft);
+}
+
+.prioridad-alta .mejora-prio {
+  background: var(--danger);
+  color: #fff;
+}
+
+.prioridad-media {
+  border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+  background: var(--warning-soft);
+}
+
+.prioridad-media .mejora-prio {
+  background: var(--warning);
+  color: #333;
+}
+
+.prioridad-baja {
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+  background: var(--success-soft);
+}
+
+.prioridad-baja .mejora-prio {
+  background: var(--success);
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .report-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-exec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mejoras-scroll {
+    max-height: 16rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .report-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .report-mini-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .mejora {
+    flex-direction: column;
+  }
+
+  .mejora .btn {
+    align-self: stretch;
+    text-align: center;
+  }
+}

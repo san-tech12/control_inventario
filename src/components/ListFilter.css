@@ -1,0 +1,224 @@
+.list-filter {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.list-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.list-filter-search {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+}
+
+.list-filter-action {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.list-filter-action .btn {
+  box-shadow: none;
+  transform: none;
+}
+
+.list-filter-action .btn:hover:not(:disabled) {
+  transform: none;
+}
+
+.list-filter-search input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  outline: none;
+  min-height: 36px;
+  height: 36px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.list-filter-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.list-filter-clear {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.list-filter-clear:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.list-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  min-height: 36px;
+  height: 36px;
+  max-width: 9.5rem;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.list-filter-toggle-label {
+  flex-shrink: 0;
+}
+
+.list-filter-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.list-filter-toggle.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.list-filter-toggle-badge {
+  max-width: 4.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.list-filter-caret {
+  font-size: 0.65rem;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.list-filter-toggle-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.list-filter-popover {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: min(16rem, calc(100vw - 2rem));
+  max-width: min(22rem, calc(100vw - 1.5rem));
+  max-height: min(16rem, 50vh);
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.list-filter-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.list-filter-chip {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  height: 36px;
+  line-height: 1.2;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.list-filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.list-filter-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.list-filter-reset {
+  border: none;
+  background: transparent;
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.15rem;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.list-filter-reset:hover {
+  text-decoration: underline;
+}
+
+.list-filter-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .list-filter-action {
+    flex: 1 1 100%;
+  }
+
+  .list-filter-action .btn {
+    width: 100%;
+  }
+
+  .list-filter-popover {
+    right: auto;
+    left: 0;
+    min-width: min(100%, calc(100vw - 2rem));
+  }
+}

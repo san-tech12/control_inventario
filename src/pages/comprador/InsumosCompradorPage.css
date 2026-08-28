@@ -1,0 +1,68 @@
+.insumos-destacado {
+  margin-bottom: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+}
+
+.insumos-motivo {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.insumos-motivo.ok {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.insumos-motivo.warn {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.insumo-row-hi {
+  background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -2px;
+}
+
+.insumo-badge {
+  display: inline-flex;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.insumo-badge.ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.insumo-badge.camino {
+  background: var(--warning-soft);
+  color: #664;
+}
+
+.insumo-badge.prio-urgente {
+  background: var(--danger);
+  color: #fff;
+}
+
+.insumo-badge.prio-alta {
+  background: var(--warning);
+  color: #333;
+}
+
+.insumo-badge.prio-media {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reponer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}

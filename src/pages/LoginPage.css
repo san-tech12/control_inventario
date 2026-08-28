@@ -1,0 +1,333 @@
+.login-screen {
+  /* Login siempre oscuro, independiente del tema de la app */
+  color-scheme: dark;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(76, 175, 80, 0.2), transparent 55%),
+    radial-gradient(700px 420px at 90% 20%, rgba(33, 150, 243, 0.18), transparent 50%),
+    #111111;
+}
+
+.login-shell {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #141414;
+  animation: login-in 0.55s ease both;
+}
+
+@keyframes login-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.login-hero {
+  position: relative;
+  min-height: 520px;
+  background: #000;
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+}
+
+.login-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  transition: transform 0.6s ease;
+  animation: hero-float 6s ease-in-out infinite alternate;
+}
+
+.login-shell:hover .login-hero-img {
+  transform: scale(1.06);
+}
+
+@keyframes hero-float {
+  from {
+    transform: scale(1.02) translateY(0);
+  }
+  to {
+    transform: scale(1.05) translateY(-6px);
+  }
+}
+
+.login-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 30%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.login-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 1.4rem 1.6rem;
+  color: #f5f5f5;
+}
+
+.login-hero-kicker {
+  display: inline-flex;
+  margin-bottom: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(76, 175, 80, 0.2);
+  color: #81c784;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.login-hero-copy h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.login-hero-copy p:last-child {
+  margin: 0;
+  color: #d0d0d0;
+  max-width: 34ch;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.login-card {
+  width: 100%;
+  background: #1a1a1a;
+  border: none;
+  border-radius: 0;
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.2rem, 3vw, 1.75rem) 1.4rem;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 1.35rem;
+}
+
+.login-brand-thumb {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.85rem;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 2px solid rgba(76, 175, 80, 0.45);
+  box-shadow: 0 10px 24px rgba(76, 175, 80, 0.25);
+  animation: thumb-pop 0.7s ease both;
+}
+
+@keyframes thumb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.login-brand h1 {
+  font-size: clamp(1.3rem, 3vw, 1.5rem);
+  color: #f5f5f5;
+  background: none;
+  -webkit-text-fill-color: #f5f5f5;
+}
+
+.login-brand p {
+  color: #4caf50;
+  font-weight: 700;
+}
+
+.login-card .field label {
+  color: #bdbdbd;
+}
+
+.login-card .field input {
+  background: #111;
+  border-color: #333;
+  color: #f5f5f5;
+}
+
+.login-card .field input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.login-card .btn-primary {
+  width: 100%;
+  background: linear-gradient(120deg, #4caf50, #66bb6a);
+  color: #0b1a0c;
+  box-shadow: 0 8px 22px rgba(76, 175, 80, 0.35);
+}
+
+.login-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.25rem;
+}
+
+.login-forgot-link {
+  border: none;
+  background: transparent;
+  color: #8ab4f8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.15rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.login-forgot-link:hover {
+  color: #a8c7fa;
+}
+
+.login-note {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: #8a8a8a;
+  font-size: 0.85rem;
+}
+
+.role-chips {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.role-chips-flow {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 420px) {
+  .role-chips-flow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.role-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #333;
+  border-radius: 14px;
+  color: #cfcfcf;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+}
+
+.role-chip-btn {
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.12s ease;
+}
+
+.role-chip-btn:hover {
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.12);
+  transform: translateY(-1px);
+}
+
+.role-chip-btn:active {
+  transform: translateY(0);
+}
+
+.role-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.role-chip-text strong {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #f0f0f0;
+}
+
+.role-chip-text small {
+  font-size: 0.72rem;
+  color: #8a8a8a;
+}
+
+.role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.login-hint {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #8a8a8a;
+}
+
+@media (max-width: 860px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero {
+    min-height: 240px;
+  }
+
+  .login-hero-copy h2 {
+    font-size: 1.25rem;
+  }
+
+  .login-brand-thumb {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .role-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero {
+    min-height: 200px;
+  }
+}

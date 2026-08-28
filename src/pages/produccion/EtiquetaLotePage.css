@@ -1,0 +1,81 @@
+.etiqueta-lote {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.etiqueta-lote header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.etiqueta-id {
+  font-family: ui-monospace, monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.etiqueta-lote h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.etiqueta-lote dl {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.etiqueta-lote dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.etiqueta-lote dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.etiqueta-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.etiqueta-foot {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 0.65rem;
+}
+
+@media print {
+  .no-print,
+  .app-shell nav,
+  .app-shell header,
+  .alerts-panel {
+    display: none !important;
+  }
+
+  .etiqueta-lote {
+    border-color: #111;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ci_postgres
+    environment:
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci
+      POSTGRES_DB: control_inventario
+    ports:
+      - "5432:5432"
+    volumes:
+      - ci_pgdata:/var/lib/postgresql/data
+      - ./docs/10-schema-actualizado.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./docs/12-ddl-gaps.sql:/docker-entrypoint-initdb.d/02_gaps.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ci -d control_inventario"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ci_pgdata:
